@@ -41,3 +41,16 @@ module.exports = async (req, res) => {
     }
   });
 };
+
+        // Adicionando geração de token simples
+        const crypto = require('crypto');
+        async function generateToken(username) {
+          const token = crypto.randomBytes(16).toString('hex');
+          await db.query('UPDATE users SET auth_token=? WHERE username=?', [token, username]);
+          return token;
+        }
+
+        // Ao autenticar com sucesso:
+        // const token = await generateToken(username);
+        // return res.json({ message: 'Login bem-sucedido', token });
+        
